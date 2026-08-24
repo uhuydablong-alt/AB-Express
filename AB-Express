@@ -1,0 +1,1908 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>A-B Express | Jasa Angkut Barang</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+:root{
+    --cyan:#00f6ff;
+    --blue:#0077ff;
+    --purple:#a855ff;
+    --pink:#ff00c8;
+    --green:#00ff9d;
+    --dark:#03040b;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:
+        radial-gradient(circle at 20% 20%,rgba(0,246,255,.10),transparent 30%),
+        radial-gradient(circle at 80% 40%,rgba(168,85,255,.12),transparent 30%),
+        #03040b;
+    color:#fff;
+    font-family:'Poppins',sans-serif;
+    overflow-x:hidden;
+}
+
+/* LATAR CYBERPUNK */
+
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:999;
+
+    background:
+        linear-gradient(
+            rgba(255,255,255,.015) 50%,
+            transparent 50%
+        );
+
+    background-size:100% 4px;
+    opacity:.18;
+}
+
+.grid{
+    position:fixed;
+    inset:0;
+    z-index:-3;
+
+    background-image:
+        linear-gradient(rgba(0,246,255,.055) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(0,246,255,.055) 1px,transparent 1px);
+
+    background-size:45px 45px;
+
+    transform:
+        perspective(600px)
+        rotateX(60deg)
+        scale(1.5);
+
+    transform-origin:center bottom;
+
+    animation:gridMove 10s linear infinite;
+}
+
+@keyframes gridMove{
+    from{
+        background-position:0 0;
+    }
+
+    to{
+        background-position:0 450px;
+    }
+}
+
+.scan{
+    position:fixed;
+    width:100%;
+    height:2px;
+
+    background:linear-gradient(
+        90deg,
+        transparent,
+        var(--cyan),
+        transparent
+    );
+
+    box-shadow:0 0 20px var(--cyan);
+
+    opacity:.18;
+    z-index:998;
+
+    animation:scan 7s linear infinite;
+}
+
+@keyframes scan{
+    0%{
+        top:-5%;
+    }
+
+    100%{
+        top:105%;
+    }
+}
+
+/* PARTIKEL */
+
+.partikel{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:-1;
+}
+
+.partikel span{
+    position:absolute;
+
+    width:3px;
+    height:3px;
+
+    background:var(--cyan);
+
+    box-shadow:0 0 12px var(--cyan);
+
+    animation:partikelNaik 7s linear infinite;
+}
+
+.partikel span:nth-child(1){
+    left:10%;
+    animation-delay:0s;
+}
+
+.partikel span:nth-child(2){
+    left:25%;
+    animation-delay:2s;
+}
+
+.partikel span:nth-child(3){
+    left:40%;
+    animation-delay:4s;
+}
+
+.partikel span:nth-child(4){
+    left:60%;
+    animation-delay:1s;
+}
+
+.partikel span:nth-child(5){
+    left:75%;
+    animation-delay:3s;
+}
+
+.partikel span:nth-child(6){
+    left:90%;
+    animation-delay:5s;
+}
+
+@keyframes partikelNaik{
+
+    from{
+        top:110%;
+        opacity:0;
+    }
+
+    20%{
+        opacity:1;
+    }
+
+    80%{
+        opacity:1;
+    }
+
+    to{
+        top:-10%;
+        opacity:0;
+    }
+}
+
+/* NAVIGASI */
+
+.navbar{
+    position:fixed;
+
+    top:0;
+    left:0;
+
+    width:100%;
+    height:78px;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    padding:0 7%;
+
+    background:rgba(3,4,11,.70);
+
+    backdrop-filter:blur(20px);
+
+    border-bottom:1px solid rgba(0,246,255,.15);
+
+    z-index:1000;
+}
+
+.logo{
+    font-family:'Orbitron';
+    font-size:20px;
+    font-weight:900;
+    letter-spacing:3px;
+}
+
+.logo .a{
+    color:#fff;
+}
+
+.logo .b{
+    color:var(--cyan);
+
+    text-shadow:
+        0 0 8px var(--cyan),
+        0 0 25px var(--cyan);
+}
+
+.logo small{
+    display:block;
+
+    color:#657080;
+
+    font-family:'Poppins';
+
+    font-size:7px;
+
+    letter-spacing:3px;
+
+    margin-top:-2px;
+}
+
+.nav{
+    display:flex;
+    gap:30px;
+    list-style:none;
+}
+
+.nav a{
+    color:#8795a9;
+
+    text-decoration:none;
+
+    font-size:12px;
+
+    font-weight:600;
+
+    letter-spacing:1px;
+
+    transition:.3s;
+}
+
+.nav a:hover{
+    color:var(--cyan);
+
+    text-shadow:
+        0 0 15px var(--cyan);
+}
+
+/* HERO */
+
+.hero{
+    min-height:100vh;
+
+    padding:130px 7% 70px;
+
+    display:flex;
+
+    align-items:center;
+
+    position:relative;
+}
+
+.hero-content{
+    width:55%;
+
+    z-index:5;
+}
+
+.sistem{
+    display:inline-flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    padding:9px 16px;
+
+    border:1px solid rgba(0,246,255,.35);
+
+    background:rgba(0,246,255,.04);
+
+    color:var(--cyan);
+
+    font-family:'Orbitron';
+
+    font-size:10px;
+
+    letter-spacing:2px;
+
+    clip-path:polygon(
+        0 0,
+        95% 0,
+        100% 35%,
+        100% 100%,
+        5% 100%,
+        0 65%
+    );
+}
+
+.status{
+    width:7px;
+    height:7px;
+
+    background:var(--green);
+
+    border-radius:50%;
+
+    box-shadow:0 0 15px var(--green);
+
+    animation:berkedip 1s infinite;
+}
+
+@keyframes berkedip{
+    50%{
+        opacity:.2;
+    }
+}
+
+.hero h1{
+    font-family:'Orbitron';
+
+    font-size:clamp(42px,6vw,78px);
+
+    line-height:1;
+
+    margin-top:30px;
+
+    letter-spacing:-2px;
+}
+
+.hero h1 .neon{
+    color:var(--cyan);
+
+    text-shadow:
+        0 0 5px var(--cyan),
+        0 0 20px var(--cyan),
+        0 0 50px rgba(0,246,255,.5);
+}
+
+.hero h1 .ungu{
+    color:#c084fc;
+
+    text-shadow:
+        0 0 8px var(--purple),
+        0 0 30px var(--purple);
+}
+
+.deskripsi{
+    margin-top:25px;
+
+    max-width:600px;
+
+    color:#8998ab;
+
+    line-height:1.9;
+
+    font-size:14px;
+}
+
+.tombol{
+    display:flex;
+
+    gap:14px;
+
+    flex-wrap:wrap;
+
+    margin-top:35px;
+}
+
+.btn{
+    position:relative;
+
+    padding:15px 25px;
+
+    font-family:'Orbitron';
+
+    font-size:10px;
+
+    font-weight:700;
+
+    letter-spacing:1px;
+
+    text-decoration:none;
+
+    transition:.35s;
+
+    cursor:pointer;
+}
+
+.btn-utama{
+    color:#001014;
+
+    background:var(--cyan);
+
+    box-shadow:
+        0 0 15px rgba(0,246,255,.5),
+        0 0 50px rgba(0,246,255,.15);
+
+    clip-path:polygon(
+        0 0,
+        92% 0,
+        100% 30%,
+        100% 100%,
+        8% 100%,
+        0 70%
+    );
+}
+
+.btn-utama:hover{
+    transform:translateY(-5px);
+
+    box-shadow:
+        0 0 25px var(--cyan),
+        0 0 70px rgba(0,246,255,.4);
+}
+
+.btn-garis{
+    color:#fff;
+
+    border:1px solid rgba(255,255,255,.2);
+
+    background:rgba(255,255,255,.025);
+
+    clip-path:polygon(
+        0 0,
+        92% 0,
+        100% 30%,
+        100% 100%,
+        8% 100%,
+        0 70%
+    );
+}
+
+.btn-garis:hover{
+    color:var(--cyan);
+
+    border-color:var(--cyan);
+
+    box-shadow:
+        0 0 25px rgba(0,246,255,.2);
+}
+
+/* STATISTIK */
+
+.stats{
+    display:flex;
+
+    gap:35px;
+
+    margin-top:50px;
+}
+
+.stat{
+    border-left:2px solid var(--cyan);
+
+    padding-left:12px;
+}
+
+.stat strong{
+    display:block;
+
+    font-family:'Orbitron';
+
+    font-size:19px;
+
+    color:#fff;
+}
+
+.stat span{
+    color:#566579;
+
+    font-size:10px;
+}
+
+/* PICKUP FUTURISTIK */
+
+.kendaraan-container{
+    position:absolute;
+
+    right:2%;
+
+    width:48%;
+
+    height:500px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+}
+
+.cahaya-kendaraan{
+    position:absolute;
+
+    width:430px;
+    height:150px;
+
+    background:var(--cyan);
+
+    filter:blur(90px);
+
+    opacity:.12;
+
+    animation:cahaya 3s infinite alternate;
+}
+
+@keyframes cahaya{
+    from{
+        opacity:.08;
+    }
+
+    to{
+        opacity:.22;
+    }
+}
+
+.pickup{
+    position:relative;
+
+    width:500px;
+    height:220px;
+
+    transform:
+        perspective(800px)
+        rotateY(-8deg);
+
+    animation:pickupMengambang 4s ease-in-out infinite;
+
+    filter:
+        drop-shadow(0 25px 30px rgba(0,0,0,.7))
+        drop-shadow(0 0 20px rgba(0,246,255,.18));
+}
+
+@keyframes pickupMengambang{
+
+    0%,100%{
+        transform:
+            perspective(800px)
+            rotateY(-8deg)
+            translateY(0);
+    }
+
+    50%{
+        transform:
+            perspective(800px)
+            rotateY(-8deg)
+            translateY(-12px);
+    }
+}
+
+.bak{
+    position:absolute;
+
+    left:10px;
+
+    bottom:48px;
+
+    width:335px;
+
+    height:110px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #172438,
+            #050a13
+        );
+
+    border:2px solid var(--cyan);
+
+    box-shadow:
+        inset 0 0 30px rgba(0,246,255,.08),
+        0 0 15px rgba(0,246,255,.15);
+}
+
+.bak::before{
+    content:"A-B EXPRESS";
+
+    position:absolute;
+
+    left:20px;
+
+    top:30px;
+
+    color:rgba(0,246,255,.35);
+
+    font-family:'Orbitron';
+
+    font-size:20px;
+
+    letter-spacing:3px;
+}
+
+.bak::after{
+    content:"JASA ANGKUT BARANG";
+
+    position:absolute;
+
+    left:22px;
+
+    top:62px;
+
+    color:#526275;
+
+    font-family:'Orbitron';
+
+    font-size:8px;
+
+    letter-spacing:3px;
+}
+
+.garis-bak{
+    position:absolute;
+
+    left:0;
+
+    top:12px;
+
+    width:100%;
+
+    height:2px;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            var(--cyan),
+            transparent
+        );
+
+    box-shadow:0 0 10px var(--cyan);
+}
+
+.kabin{
+    position:absolute;
+
+    right:0;
+
+    bottom:48px;
+
+    width:180px;
+
+    height:125px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #1c2a3e,
+            #060b14
+        );
+
+    border:2px solid var(--cyan);
+
+    clip-path:polygon(
+        20% 0,
+        100% 0,
+        100% 100%,
+        0 100%,
+        0 25%
+    );
+}
+
+.kaca{
+    position:absolute;
+
+    top:15px;
+
+    right:18px;
+
+    width:125px;
+
+    height:55px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #0d3a4d,
+            #02070c
+        );
+
+    border:1px solid var(--cyan);
+
+    clip-path:polygon(
+        20% 0,
+        100% 0,
+        100% 100%,
+        0 100%
+    );
+
+    overflow:hidden;
+}
+
+.kaca::after{
+    content:"";
+
+    position:absolute;
+
+    top:0;
+
+    left:-100%;
+
+    width:60%;
+
+    height:100%;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(255,255,255,.5),
+            transparent
+        );
+
+    animation:kilauKaca 3s infinite;
+}
+
+@keyframes kilauKaca{
+    to{
+        left:150%;
+    }
+}
+
+.lampu{
+    position:absolute;
+
+    right:-2px;
+
+    bottom:45px;
+
+    width:10px;
+
+    height:25px;
+
+    background:#fff;
+
+    box-shadow:
+        0 0 10px #fff,
+        0 0 30px var(--cyan),
+        0 0 60px var(--cyan);
+}
+
+.roda{
+    position:absolute;
+
+    width:65px;
+
+    height:65px;
+
+    bottom:15px;
+
+    border-radius:50%;
+
+    background:#02040a;
+
+    border:8px solid #151d2b;
+
+    box-shadow:
+        0 0 0 2px var(--cyan),
+        0 0 20px rgba(0,246,255,.3);
+}
+
+.roda::before{
+    content:"";
+
+    position:absolute;
+
+    inset:8px;
+
+    border-radius:50%;
+
+    border:2px dashed var(--cyan);
+
+    animation:putarRoda 4s linear infinite;
+}
+
+@keyframes putarRoda{
+    to{
+        transform:rotate(360deg);
+    }
+}
+
+.roda::after{
+    content:"";
+
+    position:absolute;
+
+    width:13px;
+
+    height:13px;
+
+    background:var(--cyan);
+
+    border-radius:50%;
+
+    left:18px;
+
+    top:18px;
+
+    box-shadow:0 0 15px var(--cyan);
+}
+
+.roda-1{
+    left:55px;
+}
+
+.roda-2{
+    right:35px;
+}
+
+/* BAGIAN */
+
+section{
+    padding:110px 7%;
+}
+
+.judul-bagian{
+    margin-bottom:55px;
+}
+
+.kode-bagian{
+    color:var(--cyan);
+
+    font-family:'Orbitron';
+
+    font-size:10px;
+
+    letter-spacing:3px;
+}
+
+.judul-bagian h2{
+    font-family:'Orbitron';
+
+    font-size:38px;
+
+    margin-top:12px;
+}
+
+.judul-bagian p{
+    color:#657488;
+
+    margin-top:10px;
+}
+
+/* LAYANAN */
+
+.layanan{
+    display:grid;
+
+    grid-template-columns:
+        repeat(3,1fr);
+
+    gap:20px;
+}
+
+.kartu-layanan{
+    position:relative;
+
+    padding:32px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(13,20,40,.85),
+            rgba(4,7,15,.8)
+        );
+
+    border:1px solid rgba(0,246,255,.13);
+
+    overflow:hidden;
+
+    transition:.4s;
+
+    clip-path:polygon(
+        0 0,
+        95% 0,
+        100% 8%,
+        100% 100%,
+        5% 100%,
+        0 92%
+    );
+}
+
+.kartu-layanan::before{
+    content:"";
+
+    position:absolute;
+
+    width:100%;
+
+    height:1px;
+
+    top:0;
+
+    left:-100%;
+
+    background:var(--cyan);
+
+    box-shadow:0 0 20px var(--cyan);
+
+    transition:.5s;
+}
+
+.kartu-layanan:hover::before{
+    left:100%;
+}
+
+.kartu-layanan:hover{
+    transform:translateY(-10px);
+
+    border-color:rgba(0,246,255,.5);
+
+    box-shadow:
+        0 20px 60px rgba(0,0,0,.4),
+        0 0 30px rgba(0,246,255,.07);
+}
+
+.ikon-layanan{
+    width:60px;
+
+    height:60px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    font-size:25px;
+
+    border:1px solid rgba(0,246,255,.25);
+
+    background:rgba(0,246,255,.06);
+
+    color:var(--cyan);
+
+    margin-bottom:25px;
+
+    box-shadow:
+        inset 0 0 20px rgba(0,246,255,.05);
+}
+
+.kartu-layanan h3{
+    font-family:'Orbitron';
+
+    font-size:17px;
+
+    margin-bottom:12px;
+}
+
+.kartu-layanan p{
+    color:#69798c;
+
+    font-size:13px;
+
+    line-height:1.8;
+}
+
+/* PEMESANAN */
+
+.pemesanan{
+    display:grid;
+
+    grid-template-columns:1fr 1fr;
+
+    gap:60px;
+
+    align-items:center;
+}
+
+.info-pemesanan h2{
+    font-family:'Orbitron';
+
+    font-size:42px;
+
+    line-height:1.15;
+
+    margin:15px 0 20px;
+}
+
+.info-pemesanan p{
+    color:#738297;
+
+    line-height:1.9;
+
+    font-size:14px;
+}
+
+.keunggulan{
+    margin-top:30px;
+}
+
+.keunggulan div{
+    display:flex;
+
+    gap:12px;
+
+    align-items:center;
+
+    margin:15px 0;
+
+    color:#aab6c5;
+
+    font-size:13px;
+}
+
+.keunggulan i{
+    color:var(--green);
+
+    font-style:normal;
+
+    text-shadow:0 0 10px var(--green);
+}
+
+/* FORM */
+
+.kotak-form{
+    position:relative;
+
+    padding:35px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(11,17,35,.9),
+            rgba(4,7,16,.95)
+        );
+
+    border:1px solid rgba(0,246,255,.22);
+
+    box-shadow:
+        0 30px 80px rgba(0,0,0,.4),
+        inset 0 0 50px rgba(0,246,255,.02);
+
+    clip-path:polygon(
+        0 0,
+        97% 0,
+        100% 4%,
+        100% 100%,
+        3% 100%,
+        0 96%
+    );
+}
+
+.judul-form{
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:25px;
+}
+
+.judul-form h3{
+    font-family:'Orbitron';
+
+    font-size:16px;
+}
+
+.judul-form span{
+    color:var(--green);
+
+    font-size:9px;
+
+    font-family:'Orbitron';
+}
+
+.kelompok-input{
+    position:relative;
+
+    margin-bottom:14px;
+}
+
+.kelompok-input label{
+    position:absolute;
+
+    top:-7px;
+
+    left:12px;
+
+    padding:0 5px;
+
+    background:#080d1b;
+
+    color:#536276;
+
+    font-size:9px;
+}
+
+.input{
+    width:100%;
+
+    padding:15px;
+
+    border:1px solid rgba(255,255,255,.09);
+
+    background:#050914;
+
+    color:white;
+
+    outline:none;
+
+    font-family:'Poppins';
+
+    font-size:13px;
+
+    transition:.3s;
+}
+
+.input:focus{
+    border-color:var(--cyan);
+
+    box-shadow:
+        0 0 15px rgba(0,246,255,.08),
+        inset 0 0 15px rgba(0,246,255,.03);
+}
+
+textarea.input{
+    height:100px;
+
+    resize:none;
+}
+
+.tombol-form{
+    width:100%;
+
+    border:none;
+
+    margin-top:5px;
+}
+
+/* FOOTER */
+
+footer{
+    padding:45px 7%;
+
+    border-top:1px solid rgba(0,246,255,.1);
+
+    text-align:center;
+
+    color:#48576a;
+
+    font-size:11px;
+
+    font-family:'Orbitron';
+
+    letter-spacing:1px;
+}
+
+footer strong{
+    color:var(--cyan);
+
+    text-shadow:0 0 10px var(--cyan);
+}
+
+/* RESPONSIF */
+
+@media(max-width:950px){
+
+    .nav{
+        display:none;
+    }
+
+    .hero{
+        display:block;
+
+        padding-top:120px;
+    }
+
+    .hero-content{
+        width:100%;
+
+        text-align:center;
+    }
+
+    .deskripsi{
+        margin:auto;
+    }
+
+    .tombol{
+        justify-content:center;
+    }
+
+    .stats{
+        justify-content:center;
+    }
+
+    .kendaraan-container{
+        position:relative;
+
+        right:auto;
+
+        width:100%;
+
+        height:300px;
+
+        margin-top:20px;
+    }
+
+    .layanan{
+        grid-template-columns:1fr;
+    }
+
+    .pemesanan{
+        grid-template-columns:1fr;
+    }
+
+    .info-pemesanan{
+        text-align:center;
+    }
+
+    .keunggulan div{
+        justify-content:center;
+    }
+}
+
+@media(max-width:550px){
+
+    .navbar{
+        height:65px;
+
+        padding:0 5%;
+    }
+
+    .logo{
+        font-size:16px;
+    }
+
+    .hero{
+        padding-left:5%;
+
+        padding-right:5%;
+    }
+
+    .hero h1{
+        font-size:39px;
+    }
+
+    .stats{
+        gap:15px;
+    }
+
+    .stat strong{
+        font-size:15px;
+    }
+
+    .kendaraan-container{
+        transform:scale(.65);
+
+        width:150%;
+
+        margin-left:-25%;
+    }
+
+    section{
+        padding:80px 5%;
+    }
+
+    .judul-bagian h2{
+        font-size:29px;
+    }
+
+    .info-pemesanan h2{
+        font-size:30px;
+    }
+
+    .kotak-form{
+        padding:25px 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="grid"></div>
+<div class="scan"></div>
+
+<div class="partikel">
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+</div>
+
+
+<!-- NAVIGASI -->
+
+<header class="navbar">
+
+    <div class="logo">
+
+        <span class="a">A-B</span>
+        <span class="b"> EXPRESS</span>
+
+        <small>
+            SISTEM JASA ANGKUT BARANG
+        </small>
+
+    </div>
+
+
+    <ul class="nav">
+
+        <li>
+            <a href="#beranda">
+                BERANDA
+            </a>
+        </li>
+
+        <li>
+            <a href="#layanan">
+                LAYANAN
+            </a>
+        </li>
+
+        <li>
+            <a href="#pemesanan">
+                PEMESANAN
+            </a>
+        </li>
+
+    </ul>
+
+</header>
+
+
+<!-- BERANDA -->
+
+<section class="hero" id="beranda">
+
+    <div class="hero-content">
+
+        <div class="sistem">
+
+            <span class="status"></span>
+
+            SISTEM AKTIF // SIAP MELAYANI
+
+        </div>
+
+
+        <h1>
+
+            ANGKUT<br>
+
+            <span class="neon">
+                CEPAT.
+            </span>
+
+            <br>
+
+            <span class="ungu">
+                ANTAR AMAN.
+            </span>
+
+        </h1>
+
+
+        <p class="deskripsi">
+
+            A-B Express adalah jasa angkut barang menggunakan
+            mobil pickup dengan pelayanan cepat, praktis dan
+            profesional untuk membantu kebutuhan pengiriman Anda.
+
+        </p>
+
+
+        <div class="tombol">
+
+            <a
+                href="#pemesanan"
+                class="btn btn-utama"
+            >
+                [ PESAN PICKUP ]
+            </a>
+
+
+            <a
+                href="#layanan"
+                class="btn btn-garis"
+            >
+                [ LIHAT LAYANAN ]
+            </a>
+
+        </div>
+
+
+        <div class="stats">
+
+            <div class="stat">
+
+                <strong>
+                    24/7
+                </strong>
+
+                <span>
+                    PEMESANAN
+                </span>
+
+            </div>
+
+
+            <div class="stat">
+
+                <strong>
+                    CEPAT
+                </strong>
+
+                <span>
+                    RESPON
+                </span>
+
+            </div>
+
+
+            <div class="stat">
+
+                <strong>
+                    AMAN
+                </strong>
+
+                <span>
+                    PENGIRIMAN
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ILUSTRASI PICKUP -->
+
+    <div class="kendaraan-container">
+
+        <div class="cahaya-kendaraan"></div>
+
+
+        <div class="pickup">
+
+            <div class="bak">
+
+                <div class="garis-bak"></div>
+
+            </div>
+
+
+            <div class="kabin">
+
+                <div class="kaca"></div>
+
+                <div class="lampu"></div>
+
+            </div>
+
+
+            <div class="roda roda-1"></div>
+
+            <div class="roda roda-2"></div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- LAYANAN -->
+
+<section id="layanan">
+
+    <div class="judul-bagian">
+
+        <span class="kode-bagian">
+            // 01 — LAYANAN
+        </span>
+
+        <h2>
+            LAYANAN KAMI.
+        </h2>
+
+        <p>
+            Solusi angkut barang untuk berbagai kebutuhan Anda.
+        </p>
+
+    </div>
+
+
+    <div class="layanan">
+
+
+        <div class="kartu-layanan">
+
+            <div class="ikon-layanan">
+                🚚
+            </div>
+
+            <h3>
+                ANGKUT BARANG
+            </h3>
+
+            <p>
+
+                Jasa pengangkutan barang menggunakan mobil
+                pickup untuk berbagai kebutuhan pengiriman,
+                pindahan dan kebutuhan lainnya.
+
+            </p>
+
+        </div>
+
+
+        <div class="kartu-layanan">
+
+            <div class="ikon-layanan">
+                ⚡
+            </div>
+
+            <h3>
+                RESPON CEPAT
+            </h3>
+
+            <p>
+
+                Hubungi A-B Express dengan mudah melalui
+                WhatsApp untuk melakukan pemesanan jasa
+                angkut barang.
+
+            </p>
+
+        </div>
+
+
+        <div class="kartu-layanan">
+
+            <div class="ikon-layanan">
+                🛡️
+            </div>
+
+            <h3>
+                PENGIRIMAN AMAN
+            </h3>
+
+            <p>
+
+                Barang ditangani dengan baik selama proses
+                pengangkutan menuju lokasi tujuan.
+
+            </p>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+<!-- PEMESANAN -->
+
+<section id="pemesanan">
+
+    <div class="pemesanan">
+
+
+        <div class="info-pemesanan">
+
+            <span class="kode-bagian">
+                // 02 — PEMESANAN
+            </span>
+
+
+            <h2>
+
+                PESAN<br>
+
+                PICKUP ANDA.
+
+            </h2>
+
+
+            <p>
+
+                Masukkan informasi pengangkutan Anda.
+                Setelah dikirim, data pemesanan akan
+                diteruskan langsung ke WhatsApp
+                A-B Express.
+
+            </p>
+
+
+            <div class="keunggulan">
+
+                <div>
+                    <i>◆</i>
+                    Pickup siap digunakan
+                </div>
+
+                <div>
+                    <i>◆</i>
+                    Untuk berbagai jenis kebutuhan
+                </div>
+
+                <div>
+                    <i>◆</i>
+                    Komunikasi langsung melalui WhatsApp
+                </div>
+
+                <div>
+                    <i>◆</i>
+                    Cepat dan praktis
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- FORM -->
+
+        <div class="kotak-form">
+
+            <div class="judul-form">
+
+                <h3>
+                    FORMULIR PEMESANAN
+                </h3>
+
+                <span>
+                    ● ONLINE
+                </span>
+
+            </div>
+
+
+            <div class="kelompok-input">
+
+                <label>
+                    NAMA
+                </label>
+
+                <input
+                    class="input"
+                    id="nama"
+                    type="text"
+                    placeholder="Masukkan nama Anda"
+                >
+
+            </div>
+
+
+            <div class="kelompok-input">
+
+                <label>
+                    NOMOR WHATSAPP
+                </label>
+
+                <input
+                    class="input"
+                    id="telepon"
+                    type="tel"
+                    placeholder="08xxxxxxxxxx"
+                >
+
+            </div>
+
+
+            <div class="kelompok-input">
+
+                <label>
+                    LOKASI PENGAMBILAN
+                </label>
+
+                <input
+                    class="input"
+                    id="jemput"
+                    type="text"
+                    placeholder="Masukkan lokasi pengambilan"
+                >
+
+            </div>
+
+
+            <div class="kelompok-input">
+
+                <label>
+                    LOKASI TUJUAN
+                </label>
+
+                <input
+                    class="input"
+                    id="tujuan"
+                    type="text"
+                    placeholder="Masukkan lokasi tujuan"
+                >
+
+            </div>
+
+
+            <div class="kelompok-input">
+
+                <label>
+                    KETERANGAN BARANG
+                </label>
+
+                <textarea
+                    class="input"
+                    id="barang"
+                    placeholder="Contoh: meja, kursi, kardus, motor, dll."
+                ></textarea>
+
+            </div>
+
+
+            <button
+                class="btn btn-utama tombol-form"
+                onclick="kirimWhatsApp()"
+            >
+
+                KIRIM PEMESANAN VIA WHATSAPP →
+
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    A-B EXPRESS // SISTEM JASA ANGKUT BARANG
+
+    <br><br>
+
+    <strong>
+        CEPAT • PRAKTIS • AMAN
+    </strong>
+
+    <br><br>
+
+    © 2026 A-B Express. Semua Hak Dilindungi.
+
+</footer>
+
+
+<script>
+
+function kirimWhatsApp(){
+
+    const nama =
+        document.getElementById("nama")
+        .value
+        .trim();
+
+    const telepon =
+        document.getElementById("telepon")
+        .value
+        .trim();
+
+    const jemput =
+        document.getElementById("jemput")
+        .value
+        .trim();
+
+    const tujuan =
+        document.getElementById("tujuan")
+        .value
+        .trim();
+
+    const barang =
+        document.getElementById("barang")
+        .value
+        .trim();
+
+
+    if(
+        !nama ||
+        !telepon ||
+        !jemput ||
+        !tujuan ||
+        !barang
+    ){
+
+        alert(
+            "⚠ DATA BELUM LENGKAP\n\n" +
+            "Silakan lengkapi semua data pemesanan terlebih dahulu."
+        );
+
+        return;
+    }
+
+
+    /*
+    =========================================
+       GANTI NOMOR WHATSAPP A-B EXPRESS
+    =========================================
+
+       Contoh:
+       6281234567890
+
+       Jangan menggunakan:
+       +62
+       spasi
+       tanda -
+    */
+
+    const nomorWA =
+        "6285642634868";
+
+
+    const pesan =
+
+`🚚 *A-B EXPRESS*
+*PEMESANAN JASA ANGKUT BARANG*
+
+━━━━━━━━━━━━━━━━━━
+
+👤 *DATA PELANGGAN*
+
+Nama:
+${nama}
+
+Nomor WhatsApp:
+${telepon}
+
+━━━━━━━━━━━━━━━━━━
+
+📍 *LOKASI PENGAMBILAN*
+
+${jemput}
+
+━━━━━━━━━━━━━━━━━━
+
+🎯 *LOKASI TUJUAN*
+
+${tujuan}
+
+━━━━━━━━━━━━━━━━━━
+
+📦 *KETERANGAN BARANG*
+
+${barang}
+
+━━━━━━━━━━━━━━━━━━
+
+Saya ingin memesan jasa angkut barang dari A-B Express.
+
+Terima kasih.`;
+
+
+    const url =
+        "https://wa.me/" +
+        nomorWA +
+        "?text=" +
+        encodeURIComponent(pesan);
+
+
+    window.open(
+        url,
+        "_blank"
+    );
+
+}
+
+</script>
+
+</body>
+</html>
